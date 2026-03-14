@@ -8,20 +8,62 @@
     <meta name="description" content="Persönliche Webseite von Matthias Reichart">
     <meta name="keywords" content="Matthias Reichart">
 
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            background-color: #0b0503;
-            background-image: url('background.jpg');
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-position: center center;
-            background-size: cover;
-            display: block;
-        }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="scene">
+        <div class="card" role="button" tabindex="0" aria-pressed="false" aria-label="Animation anhalten / fortsetzen">
+            <div class="card-edge top">
+                <div class="card-label top-left">www.matthias-reichart.de</div>
+            </div>
+            <div class="card-media">
+                <img src="background.jpg" alt="background">
+            </div>
+            <div class="card-edge bottom">
+                <div class="card-label bottom-right">www.matthias-reichart.de</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+      (function(){
+        const card = document.querySelector('.card');
+        if(!card) return;
+
+        function setPaused(paused){
+          if(paused){
+            card.setAttribute('data-paused','true');
+            card.setAttribute('aria-pressed','true');
+          } else {
+            card.removeAttribute('data-paused');
+            card.setAttribute('aria-pressed','false');
+          }
+        }
+
+        function togglePaused(){
+          const isPaused = card.getAttribute('data-paused') === 'true';
+          setPaused(!isPaused);
+        }
+
+        // pointer taps (covers mouse and touch)
+        card.addEventListener('pointerdown', function(e){
+          // only react to primary button
+          if(e.isPrimary) {
+            togglePaused();
+          }
+        });
+
+        // keyboard: Enter or Space toggles
+        card.addEventListener('keydown', function(e){
+          if(e.code === 'Enter' || e.code === 'Space' || e.key === ' '){
+            e.preventDefault();
+            togglePaused();
+          }
+        });
+
+        // initialize from CSS (if any)
+        // no-op; prefers-reduced-motion still applies via CSS media query
+      })();
+    </script>
 </body>
 </html>
